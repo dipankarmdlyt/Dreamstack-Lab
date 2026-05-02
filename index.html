@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dreamstack Labs — Early Access. Built for builders, founders, and indie hackers who ship fast." />
+  <meta property="og:title" content="Dreamstack Labs — Early Access" />
+  <meta property="og:description" content="We build the infrastructure layer so you can focus on what matters: your product." />
+  <meta property="og:type" content="website" />
+  <title>Dreamstack Labs — Early Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #040404;
+      --white:   #FAFAFA;
+      --gray:    #6E6E78;
+      --gray-lt: #A1A1AA;
+      --border:  rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --accent:  #E8E8E8;
+      --mono:    'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Grid overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 80%);
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      background: rgba(4,4,4,0.7);
+    }
+
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-mark {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--white);
+      border-radius: 1.5px;
+      transform: rotate(12deg);
+    }
+
+    .nav-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3ECF8E;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding-top: 160px;
+      padding-bottom: 96px;
+      text-align: left;
+    }
+
+    /* Entry animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fade-up:nth-child(1) { animation-delay: 0.05s; }
+    .fade-up:nth-child(2) { animation-delay: 0.15s; }
+    .fade-up:nth-child(3) { animation-delay: 0.25s; }
+    .fade-up:nth-child(4) { animation-delay: 0.38s; }
+    .fade-up:nth-child(5) { animation-delay: 0.5s; }
+    .fade-up:nth-child(6) { animation-delay: 0.62s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-lt);
+      border: 1px solid var(--border-hover);
+      border-radius: 100px;
+      padding: 5px 12px 5px 8px;
+      margin-bottom: 36px;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--white);
+      opacity: 0.6;
+    }
+
+    /* Headline */
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--gray-lt);
+    }
+
+    /* Sub */
+    .sub {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--gray-lt);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    /* Form */
+    .form-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 480px;
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-family: var(--body);
+      font-size: 14.5px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input[type="email"]::placeholder {
+      color: var(--gray);
+    }
+
+    input[type="email"]:focus {
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .cta-btn {
+      background: var(--white);
+      color: #0A0A0A;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s, opacity 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn:hover {
+      background: #E0E0E0;
+      transform: translateY(-1px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn.loading {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .microcopy {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gray);
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .microcopy::before {
+      content: '→';
+      opacity: 0.4;
+    }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #3ECF8E;
+      border: 1px solid rgba(62, 207, 142, 0.2);
+      background: rgba(62, 207, 142, 0.05);
+      border-radius: 8px;
+      padding: 13px 16px;
+      max-width: 480px;
+      animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .success-msg.show { display: flex; }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #3ECF8E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-icon svg { width: 9px; height: 9px; }
+
+    /* Error */
+    .error-msg {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #F87171;
+      display: none;
+      margin-top: -4px;
+    }
+
+    .error-msg.show { display: block; }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── Value Section ── */
+    .value-section {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 48px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .value-card {
+      background: var(--black);
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+
+    .value-card:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .value-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .value-title {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .value-desc {
+      font-size: 14px;
+      color: var(--gray-lt);
+      line-height: 1.6;
+    }
+
+    /* ── Trust ── */
+    .trust-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .trust-quote {
+      font-family: var(--display);
+      font-size: clamp(20px, 3.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1.25;
+      max-width: 560px;
+    }
+
+    .trust-meta {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .trust-tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gray);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-tag::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gray);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gray);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .input-row { flex-direction: column; }
+      .cta-btn { width: 100%; }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 34px; }
+      .hero { padding-top: 120px; }
+      .trust-meta { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark"></span>
+        Dreamstack Labs
+      </a>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        Building in progress
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main>
+    <div class="wrapper">
+      <section class="hero">
+
+        <div class="badge fade-up">
+          <span class="badge-dot"></span>
+          Early Access — Limited Spots
+        </div>
+
+        <h1 class="fade-up">
+          Ship products<br />
+          <em>without the overhead.</em>
+        </h1>
+
+        <p class="sub fade-up">
+          Dreamstack Labs gives founders and builders the infrastructure layer
+          they need — auth, billing, analytics, deployment — so every hour goes
+          toward product, not plumbing.
+        </p>
+
+        <!-- Form -->
+        <div class="fade-up" id="form-area">
+          <div class="form-wrap" id="form-wrap">
+            <div class="input-row">
+              <input
+                type="email"
+                id="email-input"
+                placeholder="you@startup.com"
+                autocomplete="email"
+                aria-label="Email address"
+              />
+              <button class="cta-btn" id="cta-btn" onclick="handleSubmit()">
+                Get Early Access
+              </button>
+            </div>
+            <span class="error-msg" id="error-msg" role="alert">
+              Please enter a valid email address.
+            </span>
+          </div>
+
+          <div class="success-msg" id="success-msg" role="status">
+            <span class="check-icon">
+              <svg viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 4L3.5 6.5L9 1" stroke="#3ECF8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            You're on the list. We'll reach out when access opens.
+          </div>
+
+          <p class="microcopy fade-up">No spam. Unsubscribe anytime.</p>
+        </div>
+
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- VALUE -->
+    <div class="wrapper">
+      <section class="value-section">
+        <p class="section-label reveal">What you get</p>
+        <div class="value-grid reveal">
+
+          <div class="value-card">
+            <div class="value-num">01</div>
+            <div class="value-title">Ship in hours, not weeks</div>
+            <p class="value-desc">
+              Pre-wired auth, payments, and database — production-ready from day one,
+              not after a month of setup.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-num">02</div>
+            <div class="value-title">Scales without refactoring</div>
+            <p class="value-desc">
+              Architecture decisions made for you — from zero to production scale
+              without changing your stack.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-num">03</div>
+            <div class="value-title">Decisions, not options</div>
+            <p class="value-desc">
+              We don't give you 14 ways to do the same thing. One clear path,
+              rigorously chosen.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-num">04</div>
+            <div class="value-title">Owned, not rented</div>
+            <p class="value-desc">
+              You own the code. No lock-in, no usage-based pricing surprises,
+              no vendor dependency.
+            </p>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TRUST -->
+    <div class="wrapper">
+      <section class="trust-section">
+        <div class="trust-inner reveal">
+          <p class="trust-quote">
+            "Built by builders, for builders.<br />
+            We've shipped products — we know what wastes time."
+          </p>
+          <div class="trust-meta">
+            <span class="trust-tag">Focused on real product execution</span>
+            <span class="trust-tag">Zero fluff, full ownership</span>
+            <span class="trust-tag">Indie hacker friendly</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 Dreamstack Labs</span>
+      <ul class="footer-links">
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // ── Email validation ──
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function handleSubmit() {
+      const input   = document.getElementById('email-input');
+      const btn     = document.getElementById('cta-btn');
+      const errMsg  = document.getElementById('error-msg');
+      const okMsg   = document.getElementById('success-msg');
+      const formWrap= document.getElementById('form-wrap');
+
+      errMsg.classList.remove('show');
+
+      if (!isValidEmail(input.value)) {
+        errMsg.classList.add('show');
+        input.focus();
+        input.style.borderColor = 'rgba(248,113,113,0.5)';
+        setTimeout(() => { input.style.borderColor = ''; }, 1800);
+        return;
+      }
+
+      // Loading state
+      btn.textContent = 'Joining…';
+      btn.classList.add('loading');
+      input.disabled = true;
+
+      // Simulate async submission
+      setTimeout(() => {
+        formWrap.style.display = 'none';
+        okMsg.classList.add('show');
+      }, 900);
+    }
+
+    // Allow Enter key in input
+    document.getElementById('email-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleSubmit();
+    });
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
