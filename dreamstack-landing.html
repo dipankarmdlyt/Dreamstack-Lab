@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Dreamstack Labs — The infrastructure system for founders who ship. Apply for early access."/>
+  <meta property="og:title" content="Dreamstack Labs — Apply for Early Access"/>
+  <meta property="og:description" content="Auth, billing, database, and deployment — wired together so you can ship a production SaaS without the infra month. Selective early access open now."/>
+  <meta property="og:type" content="website"/>
+  <title>Dreamstack Labs — Early Access</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040404'/%3E%3Crect x='9' y='9' width='13' height='13' rx='3' fill='white' transform='rotate(13 16 16)'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:     #040404;
+      --surface:   #0C0C0C;
+      --white:     #F8F8F8;
+      --gray:      #6E6E78;
+      --gray-lt:   #A1A1AA;
+      --gray-xlt:  #D4D4D8;
+      --border:    rgba(255,255,255,0.07);
+      --border-md: rgba(255,255,255,0.12);
+      --border-lg: rgba(255,255,255,0.18);
+      --green:     #3ECF8E;
+      --amber:     #F59E0B;
+      --red:       #F87171;
+      --mono:    'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      opacity: 0.28;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, black 0%, transparent 75%);
+    }
+
+    /* ── Wrappers ── */
+    .page { position: relative; z-index: 1; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .wrap-wide { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    hr.div { border: none; border-top: 1px solid var(--border); }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(4,4,4,0.75);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 9px; }
+    .logo-mark { width: 22px; height: 22px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 5px; position: relative; overflow: hidden; flex-shrink: 0; }
+    .logo-mark::after { content: ''; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px; background: var(--white); border-radius: 1.5px; transform: rotate(13deg); }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-status { font-family: var(--mono); font-size: 11px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.8)} }
+    .sound-toggle { display: none; } /* moved to menu */
+    .nav-apply { display: none; }    /* moved to menu */
+
+    /* ── Dropdown pref section ── */
+    .dd-section-label { font-family: var(--mono); font-size: 10px; letter-spacing: .10em; text-transform: uppercase; color: var(--gray); padding: 14px 0 6px; opacity: .7; }
+    .dd-section-label--gap { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .dd-pref-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+    .dd-pref-left { display: flex; align-items: center; gap: 9px; color: var(--gray-lt); }
+    .dd-pref-left svg { flex-shrink: 0; color: var(--gray); }
+    .dd-pref-label { font-family: var(--body); font-size: 13.5px; color: var(--gray-lt); }
+    .dd-pref-hint { font-family: var(--mono); font-size: 10.5px; color: var(--gray); opacity: .6; padding-bottom: 10px; }
+
+    /* Toggle pill */
+    .dd-toggle { position: relative; width: 34px; height: 19px; border-radius: 100px; border: 1px solid var(--border-md); background: rgba(255,255,255,0.06); cursor: pointer; transition: background .2s, border-color .2s; flex-shrink: 0; }
+    .dd-toggle[aria-checked="true"] { background: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.85); }
+    .dd-toggle-thumb { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--gray); transition: transform .22s cubic-bezier(.22,1,.36,1), background .2s; }
+    .dd-toggle[aria-checked="true"] .dd-toggle-thumb { transform: translateX(15px); background: var(--black); }
+
+    /* ── Hamburger ── */
+    .hamburger { background: none; border: 1px solid var(--border-md); border-radius: 6px; padding: 8px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: border-color .15s; }
+    .hamburger:hover { border-color: var(--border-lg); }
+    .hamburger span { display: block; width: 16px; height: 1.5px; background: var(--gray-lt); border-radius: 2px; transition: transform .25s, opacity .25s, background .15s; transform-origin: center; }
+    .hamburger:hover span { background: var(--white); }
+    .hamburger.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    /* ── Dropdown menu ── */
+    .nav-dropdown {
+      position: absolute; top: 56px; right: 0; left: 0;
+      background: rgba(6,6,6,0.97);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      display: none;
+      z-index: 199;
+      animation: ddFade .2s cubic-bezier(.22,1,.36,1);
+    }
+    .nav-dropdown.open { display: block; }
+    @keyframes ddFade { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+    .dd-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; }
+    .dd-item { font-family: var(--body); font-size: 14px; color: var(--gray-lt); padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer; background: none; border-left: none; border-right: none; border-top: none; text-align: left; width: 100%; display: flex; align-items: center; justify-content: space-between; transition: color .15s; text-decoration: none; }
+    .dd-item:last-child { border-bottom: none; }
+    .dd-item:hover { color: var(--white); }
+    .dd-item-arrow { font-family: var(--mono); font-size: 11px; color: var(--gray); opacity: .5; }
+    .dd-social { color: var(--gray); font-family: var(--mono); font-size: 12px; }
+
+    /* ── Animations ── */
+    .fu { opacity: 0; transform: translateY(20px); animation: fu .7s cubic-bezier(.22,1,.36,1) forwards; }
+    .fu:nth-child(1){animation-delay:.05s} .fu:nth-child(2){animation-delay:.14s}
+    .fu:nth-child(3){animation-delay:.23s} .fu:nth-child(4){animation-delay:.34s}
+    .fu:nth-child(5){animation-delay:.45s} .fu:nth-child(6){animation-delay:.56s}
+    .fu:nth-child(7){animation-delay:.67s}
+    @keyframes fu { to { opacity:1; transform:translateY(0); } }
+    .rv { opacity:0; transform:translateY(16px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+    .rv.on { opacity:1; transform:none; }
+
+    /* ── HERO ── */
+    .hero { padding: 160px 0 96px; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-lt); border: 1px solid var(--border-md); border-radius: 100px; padding: 5px 13px 5px 8px; margin-bottom: 28px; }
+    .eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--white); opacity: .5; }
+
+    h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 5.8vw, 58px); line-height: 1.06; letter-spacing: -.038em; color: var(--white); margin-bottom: 20px; }
+    h1 em { font-style: normal; color: var(--gray-lt); }
+
+    .hero-sub { font-size: 17px; color: var(--gray-lt); line-height: 1.65; max-width: 500px; margin-bottom: 14px; }
+
+    .target-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--gray); border: 1px solid var(--border); border-radius: 6px; padding: 5px 11px; margin-bottom: 36px; }
+    .target-pill span { color: var(--gray-xlt); }
+
+    .hero-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .btn-primary { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: -.01em; background: var(--white); color: var(--black); border: none; border-radius: 8px; padding: 14px 24px; cursor: pointer; transition: background .15s, transform .15s; white-space: nowrap; }
+    .btn-primary:hover { background: #E2E2E2; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost { font-family: var(--mono); font-size: 12px; color: var(--gray); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 5px; text-decoration: none; transition: color .15s; }
+    .btn-ghost:hover { color: var(--gray-xlt); }
+    .btn-ghost::after { content: '↓'; opacity: .5; }
+
+    .hero-micro { font-family: var(--mono); font-size: 11.5px; color: var(--gray); display: flex; align-items: center; gap: 5px; }
+    .hero-micro::before { content: '—'; opacity: .4; }
+
+    .spots-bar { display: flex; align-items: center; gap: 10px; margin-top: 44px; padding: 13px 16px; border: 1px solid var(--border); border-radius: 9px; background: rgba(255,255,255,0.02); max-width: 440px; }
+    .spots-track { flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .spots-fill { height: 100%; width: 67%; background: var(--white); border-radius: 3px; }
+    .spots-label { font-family: var(--mono); font-size: 11px; color: var(--gray-lt); white-space: nowrap; }
+    .spots-num { color: var(--white); font-weight: 500; }
+
+    /* ── SECTION shared ── */
+    .section { padding: 88px 0; }
+    .sec-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); margin-bottom: 36px; display: flex; align-items: center; gap: 8px; }
+    .sec-tag::before { content: ''; display: block; width: 18px; height: 1px; background: var(--gray); opacity: .6; }
+    h2 { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3.8vw, 36px); line-height: 1.14; letter-spacing: -.03em; color: var(--white); margin-bottom: 16px; }
+    h2 em { font-style: normal; color: var(--gray-lt); }
+    .body-text { font-size: 15px; color: var(--gray-lt); line-height: 1.7; max-width: 580px; }
+
+    /* ── PROBLEM ── */
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 36px; }
+    .problem-card { background: var(--black); padding: 28px 24px; }
+    .problem-card:hover { background: rgba(255,255,255,0.02); }
+    .problem-icon { font-family: var(--mono); font-size: 11px; color: var(--gray); letter-spacing: .05em; margin-bottom: 12px; }
+    .problem-title { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: var(--white); margin-bottom: 8px; }
+    .problem-desc { font-size: 13.5px; color: var(--gray-lt); line-height: 1.6; }
+
+    /* ── SOLUTION ── */
+    .solution-box { border: 1px solid var(--border-md); border-radius: 12px; padding: 36px 32px; background: rgba(255,255,255,0.025); margin-top: 36px; }
+    .solution-lead { font-family: var(--display); font-size: clamp(17px, 2.4vw, 22px); font-weight: 700; letter-spacing: -.025em; color: var(--white); line-height: 1.3; margin-bottom: 20px; }
+    .solution-items { display: flex; flex-direction: column; gap: 11px; }
+    .solution-item { display: flex; align-items: flex-start; gap: 11px; font-size: 14px; color: var(--gray-lt); line-height: 1.55; }
+    .solution-item::before { content: '→'; font-family: var(--mono); font-size: 12px; color: var(--gray); margin-top: 1px; flex-shrink: 0; }
+    .solution-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .stk { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; color: var(--gray); border: 1px solid var(--border); border-radius: 5px; padding: 4px 9px; }
+
+    /* ── WHO ── */
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+    .who-card { border: 1px solid var(--border); border-radius: 10px; padding: 22px 20px; transition: border-color .2s, background .2s; cursor: default; }
+    .who-card:hover { border-color: var(--border-md); background: rgba(255,255,255,0.02); }
+    .who-card.muted { opacity: .4; }
+    .who-label { font-family: var(--display); font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; color: var(--white); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+    .who-check { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .who-check svg { width: 8px; height: 8px; }
+    .who-x { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--gray); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 9px; color: var(--gray); }
+    .who-desc { font-size: 13px; color: var(--gray-lt); line-height: 1.55; }
+
+    /* ── SCARCITY ── */
+    .scarcity-wrap { border: 1px solid var(--border-md); border-radius: 12px; padding: 36px 32px; background: rgba(255,255,255,0.02); margin-top: 36px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+    .scarcity-left p { font-size: 14.5px; color: var(--gray-lt); line-height: 1.65; max-width: 460px; margin-top: 12px; }
+    .scarcity-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 110px; }
+    .scarcity-num { font-family: var(--display); font-size: 44px; font-weight: 800; letter-spacing: -.04em; color: var(--white); line-height: 1; }
+    .scarcity-unit { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--gray); text-transform: uppercase; }
+    .benefits-list { display: flex; flex-direction: column; gap: 9px; margin-top: 20px; }
+    .benefit-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--gray-lt); }
+    .benefit-item::before { content: '✦'; font-size: 9px; color: var(--gray); flex-shrink: 0; }
+
+    /* ── FORM ── */
+    .form-section { padding: 88px 0 100px; }
+    .form-header { margin-bottom: 40px; }
+    .form-header h2 { margin-bottom: 10px; }
+
+    .apply-form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gray); }
+    .field label span { color: var(--red); margin-left: 2px; }
+
+    .field input, .field textarea, .field select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-md);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--body);
+      font-size: 14.5px;
+      color: var(--white);
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--gray); }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--border-lg); background: rgba(255,255,255,0.06); }
+    .field textarea { resize: vertical; min-height: 90px; line-height: 1.55; }
+    .field select option { background: #1a1a1a; color: var(--white); }
+
+    .field-optional { font-family: var(--mono); font-size: 10px; letter-spacing: .05em; color: var(--gray); opacity: .7; }
+
+    .form-divider { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10.5px; color: var(--gray); letter-spacing: .05em; }
+    .form-divider::before, .form-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .submit-row { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+
+    .btn-apply { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -.02em; background: var(--white); color: var(--black); border: none; border-radius: 9px; padding: 15px 28px; cursor: pointer; transition: background .15s, transform .15s; align-self: flex-start; }
+    .btn-apply:hover { background: #E2E2E2; transform: translateY(-1px); }
+    .btn-apply:active { transform: translateY(0); }
+    .btn-apply.loading { opacity: .6; cursor: not-allowed; pointer-events: none; }
+
+    .submit-note { font-family: var(--mono); font-size: 11px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+    .submit-note::before { content: '→'; opacity: .4; }
+
+    .form-err { font-family: var(--mono); font-size: 11.5px; color: var(--red); display: none; }
+    .form-err.on { display: block; }
+    .field input.err, .field textarea.err, .field select.err { border-color: rgba(248,113,113,.4); }
+
+    /* Success state */
+    .form-success { display: none; flex-direction: column; gap: 16px; max-width: 480px; padding: 32px; border: 1px solid rgba(62,207,142,.2); border-radius: 12px; background: rgba(62,207,142,.04); }
+    .form-success.on { display: flex; }
+    .success-head { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--white); display: flex; align-items: center; gap: 10px; }
+    .success-head svg { flex-shrink: 0; }
+    .success-body { font-size: 14px; color: var(--gray-lt); line-height: 1.65; }
+    .success-meta { font-family: var(--mono); font-size: 11px; color: var(--gray); }
+
+    /* ── TRUST ── */
+    .trust-section { padding: 72px 0; }
+    .trust-box { border: 1px solid var(--border); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .trust-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+    .trust-body { font-size: 15px; color: var(--gray-lt); line-height: 1.7; }
+    .trust-body strong { color: var(--gray-xlt); font-weight: 500; }
+    .trust-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+    .trust-tag { font-family: var(--mono); font-size: 11px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+    .trust-tag::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--gray); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 28px 0; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--gray); }
+    .footer-links { display: flex; gap: 18px; list-style: none; }
+    .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--gray); text-decoration: none; transition: color .15s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── ABOUT US ── */
+    .about-section { padding: 88px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 36px; }
+    .about-body { font-size: 15px; color: var(--gray-lt); line-height: 1.75; }
+    .about-body p { margin-bottom: 16px; }
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-body strong { color: var(--gray-xlt); font-weight: 500; }
+    .about-principles { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .principle { background: var(--black); padding: 20px 22px; transition: background .2s; }
+    .principle:hover { background: rgba(255,255,255,0.025); }
+    .principle-num { font-family: var(--mono); font-size: 10px; color: var(--gray); letter-spacing: .06em; margin-bottom: 6px; }
+    .principle-text { font-family: var(--display); font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; color: var(--white); }
+    .about-connect { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .about-link { font-family: var(--mono); font-size: 12px; color: var(--gray-lt); text-decoration: none; border: 1px solid var(--border-md); border-radius: 6px; padding: 7px 13px; transition: color .15s, border-color .15s; }
+    .about-link:hover { color: var(--white); border-color: var(--border-lg); }
+
+    /* ── Light mode ── */
+    body.light {
+      --black:     #F5F5F5;
+      --surface:   #EBEBEB;
+      --white:     #111111;
+      --gray:      #888888;
+      --gray-lt:   #555555;
+      --gray-xlt:  #222222;
+      --border:    rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.13);
+      --border-lg: rgba(0,0,0,0.2);
+      background: #F5F5F5;
+    }
+    body.light::before { opacity: .06; filter: invert(1); }
+    body.light::after { opacity: .5; }
+    body.light nav { background: rgba(245,245,245,0.85); }
+    body.light .logo-mark { border-color: rgba(0,0,0,0.35); }
+    body.light .logo-mark::after { background: #111; }
+    body.light .hamburger span { background: #555; }
+    body.light .hamburger { border-color: rgba(0,0,0,0.15); }
+    body.light .nav-dropdown { background: rgba(245,245,245,0.97); }
+    body.light .status-dot { background: #16a34a; }
+    body.light .btn-primary { background: #111; color: #F5F5F5; }
+    body.light .btn-primary:hover { background: #222; }
+    body.light .btn-apply { background: #111; color: #F5F5F5; }
+    body.light .btn-apply:hover { background: #222; }
+    body.light .problem-card { background: #F5F5F5; }
+    body.light .value-card { background: #F5F5F5; }
+    body.light .principle { background: #F5F5F5; }
+    body.light .who-card { background: transparent; }
+    body.light .solution-box { background: rgba(0,0,0,0.03); }
+    body.light .scarcity-wrap { background: rgba(0,0,0,0.03); }
+    body.light .trust-box { background: transparent; }
+    body.light input, body.light textarea, body.light select { background: rgba(0,0,0,0.04); color: #111; }
+    body.light .dd-toggle[aria-checked="true"] { background: rgba(0,0,0,0.8); border-color: rgba(0,0,0,0.8); }
+    body.light .dd-toggle[aria-checked="true"] .dd-toggle-thumb { background: #F5F5F5; }
+    body.light .eyebrow { color: #555; }
+    body.light .spots-track { background: rgba(0,0,0,0.1); }
+    body.light .spots-fill { background: #111; }
+
+    /* ── Light mode ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 116px 0 72px; }
+      h1 { font-size: 30px; }
+      .field-row { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr; }
+      .scarcity-wrap { grid-template-columns: 1fr; gap: 20px; }
+      .scarcity-stat { flex-direction: row; align-items: baseline; gap: 8px; }
+      .scarcity-num { font-size: 36px; }
+      .nav-status { display: none; }
+      .solution-box { padding: 24px 20px; }
+      .section { padding: 64px 0; }
+      .form-section { padding: 64px 0 80px; }
+      .btn-apply { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark"></span>
+      Dreamstack Labs
+    </a>
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        Active development
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- Dropdown -->
+  <div class="nav-dropdown" id="nav-dropdown">
+    <div class="dd-inner">
+      <!-- Navigation -->
+      <div class="dd-section-label">Navigation</div>
+      <button class="dd-item" onclick="ddScroll('hero')">Home <span class="dd-item-arrow">↑</span></button>
+      <button class="dd-item" onclick="ddScroll('problem')">The Problem <span class="dd-item-arrow">→</span></button>
+      <button class="dd-item" onclick="ddScroll('solution')">How It Works <span class="dd-item-arrow">→</span></button>
+      <button class="dd-item" onclick="ddScroll('apply')">Apply for Access <span class="dd-item-arrow">→</span></button>
+      <button class="dd-item" onclick="ddScroll('about')">About Us <span class="dd-item-arrow">→</span></button>
+      <a class="dd-item dd-social" href="https://x.com/dreamstackhq" target="_blank" rel="noopener noreferrer">𝕏 &nbsp;@dreamstackhq <span class="dd-item-arrow">↗</span></a>
+
+      <!-- Settings -->
+      <div class="dd-section-label dd-section-label--gap">Preferences</div>
+      <div class="dd-pref-item">
+        <div class="dd-pref-left">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path d="M2 5.5H4.5L8 2.5V13.5L4.5 10.5H2V5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M10 5.5C10.8 6.2 11.3 7 11.3 8C11.3 9 10.8 9.8 10 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span class="dd-pref-label">Sound effects</span>
+        </div>
+        <button class="dd-toggle" id="sfx-toggle" onclick="toggleSound()" role="switch" aria-checked="true">
+          <span class="dd-toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="dd-pref-item">
+        <div class="dd-pref-left">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="3.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 1V2.5M8 13.5V15M1 8H2.5M13.5 8H15M3.05 3.05L4.11 4.11M11.89 11.89L12.95 12.95M12.95 3.05L11.89 4.11M4.11 11.89L3.05 12.95" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span class="dd-pref-label">Appearance</span>
+        </div>
+        <button class="dd-toggle" id="theme-toggle" onclick="toggleTheme()" role="switch" aria-checked="false">
+          <span class="dd-toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="dd-pref-hint" id="theme-hint">Dark mode</div>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <div class="wrap">
+    <section class="hero" id="hero">
+
+      <div class="eyebrow fu">
+        <span class="eyebrow-dot"></span>
+        Selective Early Access — Q3 2026
+      </div>
+
+      <h1 class="fu">
+        Ship production SaaS.<br/>
+        <em>Skip the infra month.</em>
+      </h1>
+
+      <p class="hero-sub fu">
+        Dreamstack Labs is an infrastructure system for founders and builders — auth, billing, database, and deployment wired together and production-ready from day one.
+      </p>
+
+      <div class="target-pill fu">
+        Built for&nbsp;<span>developers · indie hackers · startup founders</span>
+      </div>
+
+      <div class="hero-cta-row fu">
+        <button class="btn-primary" onclick="scrollToApply()">Request Early Access</button>
+        <a class="btn-ghost" href="#problem">See the problem we solve</a>
+      </div>
+
+      <p class="hero-micro fu">No product yet — honest early access. Shape what gets built.</p>
+
+      <div class="spots-bar fu">
+        <div class="spots-track"><div class="spots-fill"></div></div>
+        <span class="spots-label"><span class="spots-num">67</span> / 100 spots filled</span>
+      </div>
+
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       PROBLEM
+  ═══════════════════════════════════════ -->
+  <div class="wrap" id="problem">
+    <section class="section">
+      <p class="sec-tag rv">The problem</p>
+      <h2 class="rv">Every serious SaaS needs the same<br/><em>four things before you can ship.</em></h2>
+      <p class="body-text rv">Auth, billing, a database schema, and a deployment pipeline. They're not your product — but they take weeks to wire up correctly, and doing it wrong means painful migrations later. Most founders waste their first month on infrastructure instead of product.</p>
+
+      <div class="problem-grid rv">
+        <div class="problem-card">
+          <div class="problem-icon">01 / Auth</div>
+          <div class="problem-title">Auth is deceptively hard</div>
+          <p class="problem-desc">Sessions, JWTs, OAuth providers, password resets, email verification, rate limiting — it's a full sprint before you've touched your actual product.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">02 / Billing</div>
+          <div class="problem-title">Stripe integration takes weeks</div>
+          <p class="problem-desc">Webhooks, subscription states, trial logic, upgrade flows, failed payment recovery — each edge case is a rabbit hole when you build it from scratch.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">03 / Database</div>
+          <div class="problem-title">Schema decisions haunt you</div>
+          <p class="problem-desc">Multi-tenancy, row-level security, migrations — getting this wrong early means refactoring when you can least afford it: when you're gaining users.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">04 / Deployment</div>
+          <div class="problem-title">CI/CD is a distraction</div>
+          <p class="problem-desc">Environment configs, secrets management, preview deployments, production parity — a week of DevOps before a single feature ships.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       SOLUTION
+  ═══════════════════════════════════════ -->
+  <div class="wrap" id="solution">
+      <h2 class="rv">Dreamstack is a pre-wired<br/><em>production infrastructure system.</em></h2>
+      <p class="body-text rv">Not a framework, not a boilerplate, not another SaaS abstraction. A complete, opinionated, fully-owned infrastructure system that removes the month-zero problem so you start on feature one, day one.</p>
+
+      <div class="solution-box rv">
+        <p class="solution-lead">One system. Four layers. Fully yours from day one.</p>
+        <div class="solution-items">
+          <div class="solution-item">Auth system with email/password, OAuth, session management, and magic links — zero configuration required.</div>
+          <div class="solution-item">Billing infrastructure with Stripe — subscriptions, trials, upgrades, webhook handlers, and billing portal pre-wired.</div>
+          <div class="solution-item">Database schema with multi-tenant architecture, row-level security, and type-safe queries out of the box.</div>
+          <div class="solution-item">Deployment pipeline with environment parity, preview branches, secrets management, and one-command deploys.</div>
+          <div class="solution-item">You own every line of code. No lock-in, no runtime dependency on Dreamstack. Fork and ship.</div>
+        </div>
+        <div class="solution-stack">
+          <span class="stk">Next.js 14</span>
+          <span class="stk">Supabase</span>
+          <span class="stk">Stripe</span>
+          <span class="stk">Vercel</span>
+          <span class="stk">TypeScript</span>
+          <span class="stk">Resend</span>
+          <span class="stk">Prisma</span>
+          <span class="stk">tRPC</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       WHO IT'S FOR
+  ═══════════════════════════════════════ -->
+  <div class="wrap">
+    <section class="section">
+      <p class="sec-tag rv">Who this is for</p>
+      <h2 class="rv">Built for people who ship,<br/><em>not for people who evaluate.</em></h2>
+      <p class="body-text rv">Early access is selective. If you're actively building a product — or will be within 90 days — this is for you. If you're exploring or researching tooling with no concrete build planned, this probably isn't the right fit yet.</p>
+
+      <div class="who-grid rv">
+        <div class="who-card">
+          <div class="who-label">
+            <span class="who-check"><svg viewBox="0 0 8 7" fill="none"><path d="M1 3.5L3 5.5L7 1" stroke="#3ECF8E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Developers building SaaS
+          </div>
+          <p class="who-desc">You write code, you have a product idea or a client project, and you want to skip the infra groundwork without sacrificing code ownership.</p>
+        </div>
+        <div class="who-card">
+          <div class="who-label">
+            <span class="who-check"><svg viewBox="0 0 8 7" fill="none"><path d="M1 3.5L3 5.5L7 1" stroke="#3ECF8E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Indie hackers
+          </div>
+          <p class="who-desc">You move fast, you ship alone, and your competitive edge is speed. Every week spent on auth is a week not spent on what users actually pay for.</p>
+        </div>
+        <div class="who-card">
+          <div class="who-label">
+            <span class="who-check"><svg viewBox="0 0 8 7" fill="none"><path d="M1 3.5L3 5.5L7 1" stroke="#3ECF8E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Technical founders
+          </div>
+          <p class="who-desc">You're building an MVP, you're technical enough to own the stack, and you need the first version live before runway runs out.</p>
+        </div>
+        <div class="who-card muted">
+          <div class="who-label">
+            <span class="who-x">✕</span>
+            Non-technical evaluators
+          </div>
+          <p class="who-desc">If you need a no-code solution or aren't hands-on in the codebase, Dreamstack isn't the right tool — and we'd rather be honest about that now.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       SCARCITY / EARLY ACCESS VALUE
+  ═══════════════════════════════════════ -->
+  <div class="wrap">
+    <section class="section">
+      <p class="sec-tag rv">Early access</p>
+      <h2 class="rv">First cohort is capped at<br/><em>100 founding members.</em></h2>
+
+      <div class="scarcity-wrap rv">
+        <div class="scarcity-left">
+          <p>Access is limited not for artificial scarcity — but because early users directly shape the product. We're in active development and we want tight feedback loops with people who are actually shipping. The first 100 get direct input on roadmap priorities, architecture decisions, and pricing structure.</p>
+          <div class="benefits-list">
+            <div class="benefit-item">Lifetime founding member pricing — locked in before public launch</div>
+            <div class="benefit-item">Direct access to founders for setup and feedback calls</div>
+            <div class="benefit-item">Influence roadmap: your use case shapes what gets built next</div>
+            <div class="benefit-item">Early preview of every major release before public access</div>
+          </div>
+        </div>
+        <div class="scarcity-stat">
+          <div class="scarcity-num">33</div>
+          <div class="scarcity-unit">spots left</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       APPLICATION FORM
+  ═══════════════════════════════════════ -->
+  <div class="wrap" id="apply">
+    <section class="form-section">
+      <div class="form-header">
+        <p class="sec-tag">Apply for founding access</p>
+        <h2>Tell us what you're building.<br/><em>We'll reach out within 48 hours.</em></h2>
+        <p class="body-text" style="margin-top:10px;">We review every application. This isn't a generic waitlist — we want to understand your project so we can give you useful access, not just an invite link.</p>
+      </div>
+
+      <!-- Form -->
+      <div id="form-container">
+        <form class="apply-form" id="apply-form" novalidate>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Full Name <span>*</span></label>
+              <input type="text" id="f-name" placeholder="Alex Kim" autocomplete="name"/>
+            </div>
+            <div class="field">
+              <label>Email <span>*</span></label>
+              <input type="email" id="f-email" placeholder="alex@startup.com" autocomplete="email"/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>What are you currently building? <span>*</span></label>
+            <textarea id="f-project" placeholder="e.g. A B2B SaaS for construction project management — users pay per seat, need auth + billing from day one. Currently at idea stage, starting to build in 2 weeks."></textarea>
+            <span class="form-err" id="err-project">Please describe what you're building.</span>
+          </div>
+
+          <div class="field">
+            <label>How soon are you planning to start building?</label>
+            <select id="f-timeline">
+              <option value="" disabled selected>Select a timeframe</option>
+              <option value="now">I'm building right now</option>
+              <option value="2w">Within 2 weeks</option>
+              <option value="1m">Within 1 month</option>
+              <option value="3m">Within 3 months</option>
+              <option value="exploring">Just exploring for now</option>
+            </select>
+          </div>
+
+          <span class="form-err" id="err-main">Please fill in your name, email, and what you're building.</span>
+
+          <div class="form-divider">Optional — helps us prepare</div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>GitHub <span class="field-optional">optional</span></label>
+              <input type="text" id="f-github" placeholder="github.com/username"/>
+            </div>
+            <div class="field">
+              <label>Twitter / X <span class="field-optional">optional</span></label>
+              <input type="text" id="f-twitter" placeholder="x.com/username"/>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="button" class="btn-apply" id="apply-btn" onclick="window.handleApply()">Request Early Access →</button>
+            <p class="submit-note">We review every application and reply within 48 hours.</p>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Success -->
+      <div class="form-success" id="form-success">
+        <div class="success-head">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#3ECF8E" stroke-width="1.5"/><path d="M6.5 11L9.5 14L15.5 8" stroke="#3ECF8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Application received.
+        </div>
+        <p class="success-body">We've got your details and will review your application personally. Expect a reply within 48 hours with next steps — or a note if this cohort isn't the right fit yet.</p>
+        <p class="success-meta">Follow <a href="https://x.com/dreamstackhq" target="_blank" rel="noopener noreferrer" style="color:var(--gray-lt);">@dreamstackhq</a> for build updates in the meantime.</p>
+      </div>
+
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT US
+  ═══════════════════════════════════════ -->
+  <div class="wrap" id="about">
+    <section class="about-section">
+      <p class="sec-tag rv">About us</p>
+      <h2 class="rv">We're builders who got tired of<br/><em>rebuilding the same foundation.</em></h2>
+
+      <div class="about-grid rv">
+        <div class="about-body">
+          <p>
+            <strong>Dreamstack Labs is built by Dreamstack Tech</strong> — a small team of developers and founders who have shipped real SaaS products from scratch, more than once, and felt the same exact pain every single time.
+          </p>
+          <p>
+            Auth. Billing. Database schema. Deployment pipeline. Four things every serious product needs. Four things that have nothing to do with your actual idea — yet they consume the first month of every build.
+          </p>
+          <p>
+            We built Dreamstack because we were tired of solving the same problems over and over instead of building what actually matters. This isn't a side project — it's the tool we wish existed when we started.
+          </p>
+          <p>
+            We're pre-launch and honest about it. No fake metrics, no inflated numbers. Just a focused team building something we genuinely need, opening it up to a small group of founders who feel the same way.
+          </p>
+          <div class="about-connect">
+            <a class="about-link" href="https://x.com/dreamstackhq" target="_blank" rel="noopener noreferrer">𝕏 @dreamstackhq</a>
+            <a class="about-link" href="#">GitHub</a>
+            <a class="about-link" href="#">Contact us</a>
+          </div>
+        </div>
+
+        <div class="about-principles">
+          <div class="principle">
+            <div class="principle-num">01</div>
+            <div class="principle-text">Own your code. Always.</div>
+          </div>
+          <div class="principle">
+            <div class="principle-num">02</div>
+            <div class="principle-text">Ship fast. Stay lean.</div>
+          </div>
+          <div class="principle">
+            <div class="principle-num">03</div>
+            <div class="principle-text">Decisions over options.</div>
+          </div>
+          <div class="principle">
+            <div class="principle-num">04</div>
+            <div class="principle-text">Honest before polished.</div>
+          </div>
+          <div class="principle">
+            <div class="principle-num">05</div>
+            <div class="principle-text">Build for builders, not buyers.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- ═══════════════════════════════════════
+       TRUST / HONESTY
+  ═══════════════════════════════════════ -->
+  <div class="wrap">
+    <section class="trust-section">
+      <div class="trust-box rv">
+        <p class="trust-label">Honest note from the team</p>
+        <p class="trust-body">
+          Dreamstack Labs is <strong>in active development</strong> — we don't have a public product yet. What we do have is a working prototype, a clear architecture, and a small team that has shipped real SaaS products and felt this exact pain. We're building this because we needed it and it didn't exist the way we wanted it to.
+          <br/><br/>
+          Early access means you're getting in before the product is polished. That comes with rough edges — and it also comes with direct access to us, real influence on what gets built, and pricing that won't exist after launch. If you're okay with that trade-off, we'd genuinely like to work with you.
+        </p>
+        <div class="trust-meta">
+          <span class="trust-tag">Pre-launch, active development</span>
+          <span class="trust-tag">No fabricated social proof</span>
+          <span class="trust-tag">Built by Dreamstack Tech</span>
+          <span class="trust-tag"><a href="https://x.com/dreamstackhq" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@dreamstackhq</a></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div><!-- end .page -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2026 Dreamstack Labs. All rights reserved.</span>
+    <ul class="footer-links">
+      <li><a href="https://x.com/dreamstackhq" target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="terms.html" target="_blank">Terms</a></li>
+      <li><a href="privacy.html" target="_blank">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ════════════════════════════════════════
+     HAMBURGER MENU
+  ════════════════════════════════════════ */
+  var menuOpen = false;
+
+  window.toggleMenu = function() {
+    menuOpen = !menuOpen;
+    document.getElementById('hamburger').classList.toggle('open', menuOpen);
+    document.getElementById('nav-dropdown').classList.toggle('open', menuOpen);
+    playClick();
+  };
+
+  window.ddScroll = function(id) {
+    /* Close menu first */
+    menuOpen = false;
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('nav-dropdown').classList.remove('open');
+    playClick();
+    if (id === 'hero') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); });
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  };
+
+  /* Close menu on outside click */
+  document.addEventListener('click', function(e) {
+    if (!menuOpen) return;
+    var hbg = document.getElementById('hamburger');
+    var dd  = document.getElementById('nav-dropdown');
+    if (!hbg.contains(e.target) && !dd.contains(e.target)) {
+      menuOpen = false;
+      hbg.classList.remove('open');
+      dd.classList.remove('open');
+    }
+  });
+
+  /* ════════════════════════════════════════
+     SOUND ENGINE
+  ════════════════════════════════════════ */
+  var AC  = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var SFX = true;
+
+  function boot() {
+    if (!AC) return Promise.resolve(null);
+    if (!ctx) ctx = new AC();
+    return ctx.state === 'running' ? Promise.resolve(ctx) : ctx.resume().then(function(){ return ctx; });
+  }
+
+  function chain(c, vol) {
+    var comp = c.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 8;
+    comp.ratio.value = 4; comp.attack.value = 0.002; comp.release.value = 0.15;
+    var g = c.createGain(); g.gain.value = vol;
+    comp.connect(g); g.connect(c.destination);
+    return comp;
+  }
+
+  function sineNote(c, dest, freq, vol, atk, dec, offset) {
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (offset||0);
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol, t+atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+atk+dec);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t+atk+dec+.02);
+  }
+
+  function _click(c) {
+    var d = chain(c, .55), t = c.currentTime;
+    sineNote(c, d, 880, .48, .001, .034);
+    sineNote(c, d, 440, .14, .001, .024);
+    var buf = c.createBuffer(1, c.sampleRate*.011, c.sampleRate), bd = buf.getChannelData(0);
+    for(var i=0;i<bd.length;i++) bd[i]=(Math.random()*2-1)*(1-i/bd.length);
+    var s=c.createBufferSource(); s.buffer=buf;
+    var f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=4200;
+    var ng=c.createGain(); ng.gain.setValueAtTime(.16,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.012);
+    s.connect(f); f.connect(ng); ng.connect(d); s.start(t); s.stop(t+.014);
+  }
+
+  function _success(c) {
+    var d = chain(c, .42);
+    sineNote(c, d, 587.33, .52, .008, .28, 0);
+    sineNote(c, d, 880,    .44, .008, .32, .13);
+    sineNote(c, d, 1760,   .06, .01,  .18, .13);
+  }
+
+  function _failure(c) {
+    var d = chain(c, .38), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(410, t);
+    o.frequency.exponentialRampToValueAtTime(255, t+.19);
+    g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.5,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+    o.connect(g); g.connect(d); o.start(t); o.stop(t+.24);
+    sineNote(c, d, 195, .18, .005, .14, .04);
+  }
+
+  function playClick()   { if(!SFX)return; boot().then(function(c){if(c)_click(c);}); }
+  function playSuccess() { if(!SFX)return; boot().then(function(c){if(c)_success(c);}); }
+  function playFailure() { if(!SFX)return; boot().then(function(c){if(c)_failure(c);}); }
+
+  window.toggleSound = function() {
+    SFX = !SFX;
+    var toggle = document.getElementById('sfx-toggle');
+    if (toggle) toggle.setAttribute('aria-checked', SFX ? 'true' : 'false');
+    if (SFX) playClick();
+  };
+
+  /* ════════════════════════════════════════
+     THEME TOGGLE
+  ════════════════════════════════════════ */
+  var lightMode = false;
+
+  window.toggleTheme = function() {
+    lightMode = !lightMode;
+    document.body.classList.toggle('light', lightMode);
+    var toggle = document.getElementById('theme-toggle');
+    var hint   = document.getElementById('theme-hint');
+    if (toggle) toggle.setAttribute('aria-checked', lightMode ? 'true' : 'false');
+    if (hint)   hint.textContent = lightMode ? 'Light mode' : 'Dark mode';
+    playClick();
+  };
+
+  /* Wire clicks to all links/nav buttons */
+  document.querySelectorAll('a, .nav-apply').forEach(function(el){
+    el.addEventListener('pointerdown', playClick);
+  });
+
+  /* ════════════════════════════════════════
+     SCROLL TO APPLY
+  ════════════════════════════════════════ */
+  window.scrollToApply = function() {
+    playClick();
+    var target = document.getElementById('apply');
+    if (!target) return;
+    /* Force-reveal any rv elements inside the form section */
+    target.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); });
+    /* Scroll with offset for fixed 56px nav */
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  };
+
+  /* ════════════════════════════════════════
+     FORM VALIDATION & SUBMIT
+  ════════════════════════════════════════ */
+  window.handleApply = function() {
+    var name     = document.getElementById('f-name');
+    var email    = document.getElementById('f-email');
+    var project  = document.getElementById('f-project');
+    var btn      = document.getElementById('apply-btn');
+    var errMain  = document.getElementById('err-main');
+    var errProj  = document.getElementById('err-project');
+
+    /* Reset all errors */
+    [name, email, project].forEach(function(el) { el.classList.remove('err'); });
+    errMain.classList.remove('on');
+    errProj.classList.remove('on');
+
+    var emailOk   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    var nameOk    = name.value.trim().length > 0;
+    var projectOk = project.value.trim().length >= 10;
+    var valid     = nameOk && emailOk && projectOk;
+
+    if (!nameOk || !emailOk) {
+      if (!nameOk)   name.classList.add('err');
+      if (!emailOk)  email.classList.add('err');
+      errMain.classList.add('on');
+    }
+
+    if (!projectOk) {
+      project.classList.add('err');
+      errProj.classList.add('on');
+    }
+
+    if (!valid) {
+      playFailure();
+      return;
+    }
+
+    /* Success path */
+    btn.textContent = 'Submitting…';
+    btn.classList.add('loading');
+    playClick();
+
+    setTimeout(function() {
+      document.getElementById('form-container').style.display = 'none';
+      var s = document.getElementById('form-success');
+      s.classList.add('on');
+      s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      playSuccess();
+    }, 900);
+  };
+
+  /* ════════════════════════════════════════
+     SCROLL REVEAL
+  ════════════════════════════════════════ */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+}());
+</script>
+</body>
+</html>
