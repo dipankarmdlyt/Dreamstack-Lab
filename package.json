@@ -1,0 +1,27 @@
+{
+  "name": "dreamstack-lab",
+  "version": "1.0.0",
+  "description": "Dreamstack Labs — Early Access landing page with Vercel Web Analytics",
+  "scripts": {
+    "dev": "npx http-server -p 3000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dipankarmdlyt/Dreamstack-Lab.git"
+  },
+  "keywords": [
+    "landing-page",
+    "analytics",
+    "vercel"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dipankarmdlyt/Dreamstack-Lab/issues"
+  },
+  "homepage": "https://github.com/dipankarmdlyt/Dreamstack-Lab#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
